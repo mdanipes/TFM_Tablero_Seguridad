@@ -1,0 +1,21 @@
+codigo,necesidad,media,mediana,pct_muy_importante_o_mas
+I01,Número total de casos (incidentes y solicitudes) que gestiona el área,4.29,4.0,86.0
+I02,Número de incidentes de seguridad y su evolución en el tiempo,3.71,4.0,57.0
+I03,"Número de solicitudes de servicio (por ejemplo, gestión de accesos)",3.86,4.0,57.0
+I04,Número de casos pendientes de resolución,4.14,4.0,71.0
+I05,Número de incidentes de prioridad alta o superior,4.43,5.0,86.0
+I06,"Tiempo medio de resolución de los casos, según su prioridad",4.14,4.0,71.0
+I07,Porcentaje de casos resueltos dentro del tiempo comprometido (SLA),4.29,4.0,86.0
+I08,Número de vulnerabilidades detectadas en los escaneos,3.71,4.0,57.0
+I09,Número de vulnerabilidades sin corregir,4.0,4.0,71.0
+I10,Número de vulnerabilidades críticas sin corregir,4.14,4.0,71.0
+I11,Tiempo medio de corrección de las vulnerabilidades,3.71,4.0,57.0
+Q12,Número de casos resueltos sin fecha de resolución,3.0,3.0,29.0
+Q13,Número de registros con fechas contradictorias (cierre antes de la apertura),3.14,3.0,43.0
+Q14,Número de registros con prioridad vacía o inválida,3.29,3.0,43.0
+Q15,Número de hallazgos con una puntuación CVSS imposible,3.43,4.0,57.0
+Q16,Número de hallazgos cuya severidad no corresponde a su CVSS,3.86,4.0,71.0
+N17,Tiempo medio de detección de los incidentes,4.29,4.0,86.0
+N18,Tipos de ataque o amenaza más frecuentes,4.14,4.0,86.0
+N19,Porcentaje de equipos con los parches al día,3.86,4.0,57.0
+N20,Número de incidentes repetidos sobre un mismo activo,3.86,4.0,57.0

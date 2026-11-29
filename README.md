@@ -21,8 +21,16 @@ El repositorio contiene todo lo necesario para reproducir el caso de estudio de 
 ├── powerbi/
 │   ├── TFM_Tablero_v4.pbix            Tablero con el escenario A
 │   └── TFM_Tablero_v4_escenarioB.pbix Tablero con el escenario B
-├── validacion/evaluar_reglas.py       Réplica en Python de las reglas R1–R9 y comparación con la referencia
-└── resultados/                        Resultados de la validación de cada escenario (CSV)
+├── validacion/
+│   ├── evaluar_reglas.py              Réplica en Python de las reglas R1–R9 y comparación con la referencia
+│   └── analisis_exactitud.py          Efecto de los tickets sin fecha de resolución sobre el MTTR y el SLA
+├── evaluacion/
+│   ├── instrumentos.md                Cuestionario F1, guía de entrevista y protocolo de usabilidad (SUS)
+│   ├── analizar_cuestionario_F1.py    Resultados agregados del cuestionario de necesidades
+│   └── calcular_sus.py                Puntuación SUS y resultados de las tareas
+└── resultados/
+    ├── escenario_A/, escenario_B/     Resultados de la validación de cada escenario (CSV)
+    └── evaluacion/                    Resultados agregados del cuestionario F1 y de la usabilidad (CSV)
 ```
 
 ## Flujo de los datos
@@ -78,6 +86,32 @@ python validacion/evaluar_reglas.py datos/escenario_B resultados/escenario_B
 
 El script compara, registro a registro, los problemas detectados con los insertados por el generador y los indicadores calculados con los de referencia.
 
+### 4. Analizar las diferencias de exactitud
+
+```bash
+python validacion/analisis_exactitud.py datos/escenario_A
+```
+
+### 5. Resultados de la evaluación con usuarios
+
+Las respuestas individuales del cuestionario F1 y de la evaluación de usabilidad no se publican, conforme al consentimiento informado de los participantes. Los resultados agregados están en `resultados/evaluacion/`, y los scripts de `evaluacion/` permiten recalcularlos a partir de los archivos originales, que la autora conserva y puede facilitar al tribunal.
+
+## Trazabilidad de los resultados
+
+| Resultado (apartado de la memoria) | Cómo se verifica |
+|---|---|
+| Datos simulados (5.1) | `generador/` con la semilla y los parámetros de cada escenario; `datos/` |
+| Requisitos y matriz de trazabilidad (5.2) | `evaluacion/instrumentos.md`; `resultados/evaluacion/F1_*.csv` |
+| Fichas de indicadores (5.3) | Anexo C de la memoria; `modelo/modelo_dax.md` |
+| Reglas de calidad y recuento por regla (5.4) | `etl/power_query/`; `validacion/evaluar_reglas.py` |
+| Modelo dimensional (5.5) y medidas (5.7) | `modelo/modelo_dax.md`; `powerbi/*.pbit` |
+| Diseño visual (5.6) | `powerbi/*.pbit`; Anexo E de la memoria |
+| Detección de problemas (5.8.1) | `resultados/escenario_A/deteccion.csv` |
+| Exactitud de los indicadores (5.8.2) | `resultados/escenario_A/indicadores.csv`; `validacion/analisis_exactitud.py` |
+| Pruebas funcionales (5.8.3) | `powerbi/TFM_Tablero_v4.pbit` con `datos/escenario_A/`; resultados esperados en la tabla de la memoria |
+| Usabilidad (5.8.4) | `evaluacion/instrumentos.md`; `resultados/evaluacion/SUS_*.csv` y `tareas_resultados.csv` |
+| Reproducibilidad (5.8.5) | `datos/escenario_B/`; `resultados/escenario_B/`; `powerbi/TFM_Tablero_v4_escenarioB.pbit` |
+
 ## Resultados principales
 
 | | Escenario A | Escenario B |
@@ -88,7 +122,7 @@ El script compara, registro a registro, los problemas detectados con los inserta
 | Problemas detectados (falsos positivos) | 220 (0) | 440 (0) |
 | Indicadores iguales a la referencia | 14 de 16 | 14 de 16 |
 
-Las dos diferencias (tiempo medio de resolución y cumplimiento del SLA) se deben a los tickets sin fecha de resolución, que el tablero excluye del cálculo por la regla R5: −0,06 h y −0,04 puntos en el escenario A, y −0,13 h y −0,01 puntos en el escenario B.
+Las dos diferencias (tiempo medio de resolución y cumplimiento del SLA) se deben a los tickets sin fecha de resolución, que el tablero excluye del cálculo por la regla R5: +0,06 h y +0,04 puntos en el escenario A, y −0,13 h y −0,01 puntos en el escenario B.
 
 ## Uso de inteligencia artificial
 

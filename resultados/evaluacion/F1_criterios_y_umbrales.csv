@@ -1,0 +1,22 @@
+pregunta,respuesta,participantes
+¿Cómo se asigna la prioridad de los incidentes en su organización?,Según el tipo o la categoría del caso,4
+¿Cómo se asigna la prioridad de los incidentes en su organización?,Matriz de urgencia e impacto,2
+¿Cómo se asigna la prioridad de los incidentes en su organización?,Criterio del técnico o del solicitante,1
+¿Cómo se clasifica la severidad de las vulnerabilidades?,Puntuación CVSS,2
+¿Cómo se clasifica la severidad de las vulnerabilidades?,Otro,2
+¿Cómo se clasifica la severidad de las vulnerabilidades?,CVSS ajustado por la criticidad del activo,1
+¿Cómo se clasifica la severidad de las vulnerabilidades?,No se clasifica,1
+¿Cómo se clasifica la severidad de las vulnerabilidades?,Escala propia del escáner,1
+¿Qué porcentaje mínimo de cumplimiento del SLA considera aceptable?,95 % o más,3
+¿Qué porcentaje mínimo de cumplimiento del SLA considera aceptable?,90 %,3
+¿Qué porcentaje mínimo de cumplimiento del SLA considera aceptable?,85 %,1
+¿En qué plazo debería corregirse una vulnerabilidad crítica?,7 días o menos,6
+¿En qué plazo debería corregirse una vulnerabilidad crítica?,De 8 a 15 días,1
+¿Qué problemas de calidad de datos ha observado en los registros de incidentes o vulnerabilidades?,Categorías escritas de forma distinta,3
+¿Qué problemas de calidad de datos ha observado en los registros de incidentes o vulnerabilidades?,Casos cerrados sin fecha de resolución,2
+¿Qué problemas de calidad de datos ha observado en los registros de incidentes o vulnerabilidades?,Prioridad vacía o mal asignada,1
+¿Qué problemas de calidad de datos ha observado en los registros de incidentes o vulnerabilidades?,Otro,1
+¿Qué filtros o detalles necesitaría para investigar una alerta,Área o unidad,3
+¿Qué filtros o detalles necesitaría para investigar una alerta,Prioridad o severidad,2
+¿Qué filtros o detalles necesitaría para investigar una alerta,Activo afectado,1
+¿Qué filtros o detalles necesitaría para investigar una alerta,Lista de casos individuales,1
